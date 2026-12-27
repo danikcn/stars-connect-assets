@@ -4,6 +4,10 @@ Chỉ sửa [game/v1/app.json](app.json). Nhánh main dùng cho Release, develop
 
 Dùng `features_tmp/version-config/index.html` bên Unity hoặc sửa trực tiếp. Chạy `python3 scripts/check.py`, `python3 -B scripts/test_policy.py` và `python3 scripts/sync_maps.py --check`. Kiểm tra diff của đúng nhánh. Để khôi phục, lấy app.json từ commit đã kiểm tra của nhánh đó rồi chạy lại các bước trên.
 
+## Lịch biểu tượng trên thiết bị
+
+`icon` là biểu tượng ngoài thời gian sự kiện. `iconEvents` là mảng tùy chọn. Mỗi phần tử như `{"id":"newyear2027","from":"2026-12-27","until":"2027-01-15"}` áp dụng theo ngày trên máy, tính cả ngày đầu và ngày cuối. Không đặt các khoảng trùng nhau. Giá trị đã đóng gói gồm `default`, `orbit` và `newyear2027`. Không nhập URL. Xóa sự kiện để hủy sau lần nhận cấu hình mới. Máy offline tiếp tục dùng lịch đã lưu, tự hết hạn khi đang chạy hoặc mở lại. App cũ chưa hỗ trợ sẽ bỏ qua lịch.
+
 ## Trường trống từ Android 0.1.1 mã 10
 
 Quy tắc sau áp dụng cho **trường chuỗi tùy chọn**. Bỏ trường, đặt `null`, `""` hoặc toàn khoảng trắng đều dùng giá trị mặc định. Khoảng trắng đầu và cuối bị loại bỏ. Chuỗi `"null"` là chữ, khác với giá trị JSON `null`.
