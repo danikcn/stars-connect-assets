@@ -6,6 +6,14 @@ URL = "https://danikcn.github.io/stars-connect-assets/downloads/Stars-Connect-An
 
 
 class Policy(unittest.TestCase):
+    def test_icons(self):
+        event={"id":"newyear2027","from":"2026-12-27","until":"2027-01-15"}
+        validate({"icon":"default","iconEvents":[event]})
+        for events in ([event,event],[dict(event,until="2026-12-26")],
+                       [dict(event,id="unknown")],[dict(event,until="2027-02-29")],{}):
+            with self.assertRaises(ValueError):
+                validate({"iconEvents":events})
+
     def test_default(self):
         validate({})
         validate({"schemaVersion":1})

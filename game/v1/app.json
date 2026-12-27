@@ -2,6 +2,13 @@
   "schemaVersion": 1,
   "background": "dawn",
   "icon": "default",
+  "iconEvents": [
+    {
+      "id": "newyear2027",
+      "from": "2026-12-27",
+      "until": "2027-01-15"
+    }
+  ],
   "disabledLevels": [],
   "update": {
     "android": {

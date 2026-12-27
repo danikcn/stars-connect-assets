@@ -1,4 +1,5 @@
 """Validate game/v1/app.json without rewriting files."""
+from datetime import date
 import json
 import re
 from pathlib import Path
@@ -65,9 +66,20 @@ def check_prompt(prompt):
 
 def validate(data):
     require(data.get("schemaVersion", 1) == 1, "Expected schema 1")
-    require(not set(data) - {"schemaVersion","features","limits","update","disabledLevels","background","icon","publicMaps"}, "Unknown settings")
+    require(not set(data) - {"schemaVersion","features","limits","update","disabledLevels","background","icon","iconEvents","publicMaps"}, "Unknown settings")
     require(optional_text(data.get("background"),"dawn") in ("dawn","sky0","sky1","sky2","sky3"), "Invalid background")
-    require(optional_text(data.get("icon"),"default") in ("default","orbit"), "Invalid icon")
+    require(optional_text(data.get("icon"),"default") in ("default","orbit","newyear2027"), "Invalid icon")
+    events=data.get("iconEvents", [])
+    require(isinstance(events, list), "iconEvents must be a list")
+    windows=[]
+    for event in events:
+        require(isinstance(event,dict) and set(event)=={"id","from","until"}, "Invalid icon event")
+        require(event["id"] in ("default","orbit","newyear2027"), "Unknown event icon")
+        start,end=event["from"],event["until"]
+        for day in (start,end):
+            require(isinstance(day,str) and date.fromisoformat(day).isoformat()==day, "Invalid icon date")
+        require(start<=end and all(end<a or start>b for a,b in windows), "Reversed or overlapping icon dates")
+        windows.append((start,end))
     features = data.get("features", {})
     for key, rule in features.items():
         require(isinstance(rule, dict) and not set(rule) - {"enabled","minVersion","excludeVersions"}, key)
