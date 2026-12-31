@@ -251,7 +251,15 @@
       "languages": [
         "vi",
         "en"
-      ]
+      ],
+      "astc6": {
+        "sizeBytes": 605810,
+        "sha256": "9a807599a65ceefed084ae579da469db06e1ae2f03ac3d3a491df4167da53884"
+      },
+      "webp": {
+        "sizeBytes": 2309119,
+        "sha256": "549cfeb1aa69ca7c8964dcdecf65341d39bd42bac67122747ee9370a760d7c50"
+      }
     },
     {
       "first": 71,
@@ -265,7 +273,15 @@
       "languages": [
         "vi",
         "en"
-      ]
+      ],
+      "astc6": {
+        "sizeBytes": 898786,
+        "sha256": "4a34fa8c367e31d1b2c43c7da537335498986eb174a5e7cfb74c633daed0f1af"
+      },
+      "webp": {
+        "sizeBytes": 3163474,
+        "sha256": "939ab91a57b57f20cc70087afca739984fbc94928b9e8cbbc546b9092798bf63"
+      }
     },
     {
       "first": 86,
@@ -279,7 +295,15 @@
       "languages": [
         "vi",
         "en"
-      ]
+      ],
+      "astc6": {
+        "sizeBytes": 991108,
+        "sha256": "ca55f664773c117b56d15aa978204d47062bbaa9db7e595eaf2208d3e26f7e12"
+      },
+      "webp": {
+        "sizeBytes": 3758293,
+        "sha256": "aba321e20887aee868293302f578ab2b4de8c6f3dcd0f2c8b64231e11957183c"
+      }
     }
   ]
 }
