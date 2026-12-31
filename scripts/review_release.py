@@ -7,6 +7,8 @@ import subprocess
 import sys
 import tempfile
 
+from check_policy import ZERO, optional_text, unique, validate
+
 ROOT = Path(__file__).resolve().parents[1]
 
 
@@ -34,6 +36,21 @@ def review_images(unity):
             raise SystemExit('Review flagged images in Unity and rebuild affected bundles before publication.')
 
 
+def check_channel(config, channel):
+    # Use the same v1 rules as check.py for features, disabled levels and update prompts.
+    if not isinstance(config, dict) or type(config.get('schemaVersion')) is not int:
+        raise ValueError('Expected an explicit schemaVersion for release')
+    validate(config)
+    for platform, release in config.get('update', {}).items():
+        url = optional_text(release.get('url'))
+        if channel == 'develop':
+            thresholds = ('minimum', 'recommended', 'latest')
+            if url or any(optional_text(release.get(key), ZERO) != ZERO for key in thresholds):
+                raise ValueError(f'Disable live updates in develop for {platform}')
+        elif '/develop/' in url or 'gstars.test' in url:
+            raise ValueError(f'Test URL on main for {platform}')
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('channel', choices=['develop','main'])
@@ -42,17 +59,11 @@ def main():
     branch = subprocess.check_output(['git','branch','--show-current'], cwd=ROOT, text=True).strip()
     if branch != args.channel:
         raise SystemExit(f'Expected {args.channel}, got {branch}')
-    config = json.loads((ROOT/'game/v1/app.json').read_text())
-    if config.get('schemaVersion') != 1 or type(config.get('mapDownloadsEnabled')) is not bool:
-        raise SystemExit('Invalid config or missing mapDownloadsEnabled')
-    if any(type(n) is not int or n < 1 for n in config['disabledLevels']):
-        raise SystemExit('Invalid disabled level')
-    for platform in ('android','ios','windows','macos'):
-        release = config[platform]
-        if args.channel == 'develop' and release != dict(minimum='0.0.0', latest='0.0.0', url=''):
-            raise SystemExit(f'Disable live update links in develop for {platform}')
-        if args.channel == 'main' and ('/develop/' in release['url'] or 'gstars.test' in release['url']):
-            raise SystemExit(f'Test URL on main for {platform}')
+    try:
+        config = json.loads((ROOT/'game/v1/app.json').read_text(), object_pairs_hook=unique)
+        check_channel(config, args.channel)
+    except (ValueError, TypeError, AttributeError) as error:
+        raise SystemExit(f'Invalid game/v1/app.json for {args.channel}: {error}') from error
     for command in (['check.py'], ['sync_maps.py','--check']):
         subprocess.run([sys.executable, 'scripts/'+command[0], *command[1:]], cwd=ROOT, check=True)
     review_images(args.unity.resolve())

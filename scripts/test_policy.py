@@ -1,6 +1,7 @@
 """Offline v1 policy tests. Run from the assets repo root."""
 import unittest
 from check_policy import validate, ZERO
+from review_release import check_channel
 
 URL = "https://danikcn.github.io/stars-connect-assets/downloads/Stars-Connect-Android.apk"
 
@@ -70,6 +71,48 @@ class Policy(unittest.TestCase):
         validate({"features":{"mapDownload":dict(enabled=True,minVersion="0.1.1",excludeVersions=["0.1.2"])}})
         with self.assertRaises(ValueError):
             validate({"features":{"mapDownload":{"enabled":"false"}}})
+
+
+class ReleaseReview(unittest.TestCase):
+    def test_nested_policy_with_localized_prompt(self):
+        release = dict(minimum=ZERO, recommended=ZERO, latest=ZERO, url="",
+                       prompt={"repeat": "daily", "ja": {"title": "更新"}})
+        config = {"schemaVersion": 1, "features": {"mapDownload": {"enabled": False}},
+                  "disabledLevels": [4], "update": {"android": release}}
+        check_channel(config, "develop")
+        release["latest"] = "1.2.3"
+        check_channel(config, "main")
+        with self.assertRaisesRegex(ValueError, "develop for android"):
+            check_channel(config, "develop")
+
+    def test_optional_platforms_and_blanks(self):
+        check_channel({"schemaVersion": 1}, "develop")
+        check_channel({"schemaVersion": 1, "update": {"ios": {"recommended": None, "url": " ", "latest": ""}}}, "develop")
+
+    def test_develop_rejects_live_thresholds_and_links(self):
+        for key in ("minimum", "recommended", "latest", "url"):
+            with self.subTest(key=key), self.assertRaisesRegex(ValueError, "develop for windows"):
+                check_channel({"schemaVersion": 1, "update": {"windows": {key: URL if key == "url" else "1.0.0"}}}, "develop")
+
+    def test_main_rejects_test_links(self):
+        check_channel({"schemaVersion": 1, "update": {"android": {"url": URL}}}, "main")
+        for suffix in ("develop/app.apk", "gstars.test.apk"):
+            link = URL.rsplit("/", 1)[0] + "/" + suffix
+            with self.subTest(url=link), self.assertRaisesRegex(ValueError, "Test URL on main"):
+                check_channel({"schemaVersion": 1, "update": {"android": {"url": link}}}, "main")
+
+    def test_review_rejects_malformed_or_legacy_policy(self):
+        for config in ({"features": {"mapDownload": {"enabled": "false"}}},
+                       {"disabledLevels": [0]}, {"disabledLevels": [True]},
+                       {"mapDownloadsEnabled": False}, {"android": {"url": URL}},
+                       {"update": {"ios": {"prompt": {"repeat": "never"}}}}):
+            with self.subTest(config=config), self.assertRaises(ValueError):
+                check_channel({"schemaVersion": 1, **config}, "main")
+
+    def test_release_requires_schema_version(self):
+        for config in ({}, {"schemaVersion": 2}, {"schemaVersion": True}):
+            with self.subTest(config=config), self.assertRaises(ValueError):
+                check_channel(config, "main")
 
 
 if __name__=="__main__":
