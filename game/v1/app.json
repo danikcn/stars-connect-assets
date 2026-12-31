@@ -210,5 +210,84 @@
     }
   },
   "limits": {},
-  "publicMaps": []
+  "publicMaps": [
+    {
+      "first": 61,
+      "version": 1,
+      "sizeBytes": 3443931,
+      "packId": "sky61",
+      "minimumAppVersion": "0.1.1",
+      "sha256": "5d255af7c83e43d132c4fdaa96a69aaa3882634a660b0c3c8f13e7940fb3302e",
+      "required": false,
+      "direct": true,
+      "access": "public",
+      "languages": [
+        "en",
+        "zh-Hans",
+        "ja",
+        "es",
+        "pt-BR"
+      ],
+      "astc6": {
+        "sizeBytes": 608626,
+        "sha256": "e0dff931120ef5010aebb5e63e305b53a4e183a380c5e2d01cff83fc7fc2c36a"
+      },
+      "webp": {
+        "sizeBytes": 2311935,
+        "sha256": "479e1a16d6d8ea7d1a8385c3086d10f70dc1ba9d0d8a818ac9ea16bf5e9e6f36"
+      }
+    },
+    {
+      "first": 71,
+      "version": 1,
+      "sizeBytes": 4817370,
+      "packId": "sky71",
+      "minimumAppVersion": "0.1.1",
+      "sha256": "04180c1ecff7097df7e33e01c095a0ecb3c150ffe7988fa7af4284d30dc20207",
+      "required": false,
+      "direct": true,
+      "access": "public",
+      "languages": [
+        "en",
+        "zh-Hans",
+        "ja",
+        "es",
+        "pt-BR"
+      ],
+      "astc6": {
+        "sizeBytes": 903023,
+        "sha256": "0e7496ee14c6a00d07a12d513a8bb7c75157e98457ecf8ec014f602958960286"
+      },
+      "webp": {
+        "sizeBytes": 3167711,
+        "sha256": "3cf286e6e804c06c281b106a49f02570f9877043525495d5a8d76b5a803ee7d4"
+      }
+    },
+    {
+      "first": 86,
+      "version": 1,
+      "sizeBytes": 5548944,
+      "packId": "sky86",
+      "minimumAppVersion": "0.1.1",
+      "sha256": "5d419f8e6824d2d5261b529614a6592954c772febdbea424b11553c8f5476039",
+      "required": false,
+      "direct": true,
+      "access": "public",
+      "languages": [
+        "en",
+        "zh-Hans",
+        "ja",
+        "es",
+        "pt-BR"
+      ],
+      "astc6": {
+        "sizeBytes": 995146,
+        "sha256": "bf40b68e5327f446103d1ce91de9de61952c069ba2aeea0c5f8409658522a245"
+      },
+      "webp": {
+        "sizeBytes": 3762331,
+        "sha256": "6fee94b26777c372d1c216ad9ccdae734205c1a2e08ecc6f976c62653f1b1feb"
+      }
+    }
+  ]
 }
