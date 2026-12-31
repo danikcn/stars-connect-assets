@@ -17,7 +17,8 @@ Trang tải đa ngôn ngữ và kho nội dung tĩnh cho game Unity Stars Connec
 | `game/v1/maps/` | Gói .map đã ký cho Unity, bắt đầu từ màn 61 |
 | `game/v1/index.json` | Danh sách gói, dung lượng và SHA-256 để đối chiếu |
 | `website/` | CSS, JavaScript, biểu tượng và danh sách ảnh màn chơi |
-| `content/v1/` | Hình ảnh, dữ liệu màn, gói tranh và ảnh chụp. Mỗi nhóm có một ZIP |
+| `content/v1/` | Dữ liệu màn, ảnh chụp, các tệp dùng lại và các gói cũ được giữ nguyên để các URL đã phát hành vẫn hoạt động. |
+| `content/v2/` | 14 ảnh đã xử lý metadata và hai gói ZIP hiện hành. Dùng đường dẫn và SHA-256 trong [assets.json](manifests/assets.json) và [artworks.json](manifests/artworks.json). |
 | `downloads/` | Bản Android ARM64, Windows x64, macOS ARM64 và dự án iOS cục bộ |
 | `manifests/` | [Danh sách tệp và SHA-256](docs/content-contract.md) |
 | `scripts/` | Nhập bản xuất Unity và kiểm tra dữ liệu |
